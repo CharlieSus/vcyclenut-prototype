@@ -306,7 +306,7 @@
   var HF = 'The Hornet flash sets the rev limiter to 10,700 rpm and turns the fans on at 195°F. Non E-clutch bikes only.';
 
   var PAGES = {
-    'welcome': { t: 'Welcome to Flashed by Vcyclenut!', kick: 'Welcome', blocks: [
+    'welcome': { t: 'Why Vcyclenut?', kick: 'Welcome to Flashed by Vcyclenut', blocks: [
       ['p', "I'm David Verdecchia. I run Flashed by Vcyclenut alone and do all the flashing and tuning myself. I specialize in a limited set of motorcycles, and every map is built from both street and dyno testing."],
       ['video', 'Intro video', 'LrB335aQdls'],
       ['h', 'Why the road matters'], ['p', 'Part-throttle tuning comes mainly from real-world road riding. Dynos under-load the engine, and inertia dynos are a poor match for steady-speed riding. That also means weather here in the Pacific Northwest can delay development work.'],
