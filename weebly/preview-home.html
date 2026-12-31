@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Preview: home block</title><base href="https://www.vcyclenut.com/"></head><body style="margin:0;padding:32px 16px;background:#E4E7EC"><div style="max-width:1200px;margin:0 auto"><style>
+@import url('https://fonts.googleapis.com/css2?family=Vollkorn:wght@600;700&family=Quattrocento+Sans:wght@400;700&family=Inter:wght@500;600;700;800&display=swap');
+.vcn,.vcn *{box-sizing:border-box}
+.vcn{background:#1C1D21;color:#fff;border-top:3px solid #FF7A2F;border-radius:12px;box-shadow:0 14px 40px rgba(20,22,28,.28);padding:44px 28px 56px;font:17px/1.6 'Quattrocento Sans',Arial,sans-serif;text-align:left;overflow:hidden}
+.vcn h1,.vcn h2,.vcn h3,.vcn p,.vcn ul,.vcn ol{margin:0;padding:0;color:#fff}
+.vcn h1,.vcn h2{font-family:Vollkorn,Georgia,serif;font-weight:700;line-height:1.12}
+.vcn h1{font-size:clamp(34px,5vw,58px)}.vcn h2{font-size:clamp(26px,3.4vw,36px)}
+.vcn h3{font:700 19px/1.25 Inter,Arial,sans-serif}
+.vcn p{color:#C4C7CE}.vcn .vcn-mute{color:#A0A4AC;font-size:15px}
+.vcn a{color:#fff;text-decoration:none}.vcn a:hover{color:#FF9A5F}
+.vcn .vcn-ul{text-decoration:underline;text-underline-offset:4px;font:600 13px Inter,Arial,sans-serif}
+.vcn .vcn-kick{font:700 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF7A2F}
+.vcn .vcn-btn{display:inline-block;background:#FF7A2F;color:#1C1D21;border:0;border-radius:6px;padding:13px 20px;font:700 13px Inter,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-align:center}
+.vcn .vcn-btn:hover{background:#FF9A5F;color:#1C1D21}
+.vcn .vcn-card{background:#25272D;border:1px solid #34363C;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.vcn .vcn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:28px}
+.vcn .vcn-sec{margin-top:56px;padding-top:48px;border-top:1px solid #34363C}
+.vcn .vcn-price{font:800 21px Inter,Arial,sans-serif;color:#fff}
+.vcn .vcn-foot{margin-top:auto;padding-top:14px;border-top:1px solid #34363C;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vcn .vcn-links{display:flex;flex-wrap:wrap;gap:4px 18px}.vcn .vcn-links a{padding:8px 0}
+.vcn .vcn-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.vcn .vcn-chips a{border:1px solid #4A4D55;border-radius:6px;padding:12px 16px;font:600 13px Inter,Arial,sans-serif}
+.vcn .vcn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.vcn .vcn-stats b{display:block;font:800 30px/1.1 Inter,Arial,sans-serif;color:#FF7A2F}
+.vcn .vcn-num{font:700 15px Inter,Arial,sans-serif;color:#FF7A2F;width:42px;height:42px;border:2px solid #FF7A2F;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.vcn .vcn-finder{background:#25272D;border:1px solid #34363C;border-radius:8px;padding:22px;margin-top:28px;max-width:760px}
+.vcn .vcn-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.vcn label{flex:1 1 150px;display:flex;flex-direction:column;gap:6px;font:700 12px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C4C7CE}
+.vcn select{font:500 15px Inter,Arial,sans-serif;background:#2E3138;color:#fff;border:1px solid #4A4D55;border-radius:6px;padding:12px;width:100%;min-height:48px}
+.vcn .vcn-list a{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-top:1px solid #34363C}
+.vcn .vcn-list b{font:700 17px Inter,Arial,sans-serif}
+</style>
+<div class="vcn">
+<p class="vcn-kick">Mail-in ECU flashing since 2012</p>
+<h1 style="margin-top:16px">Developed. Tested. Proven.</h1>
+<p style="font-size:19px;margin-top:18px;max-width:640px">I ride each development motorcycle before tuning, and let the bike's character set the direction. Street data logging and dyno testing shape every map. Over 12,500 ECUs flashed, every one by me.</p>
+<form class="vcn-finder" id="vcn-finder">
+<h3>Find Your Motorcycle</h3>
+<div class="vcn-row"><label>Make<select id="vcn-make"><option value="">Select make</option></select></label><label>Model<select id="vcn-model"><option value="">Select model</option></select></label><label>Year<select id="vcn-year"><option value="">Select year</option></select></label></div>
+<button class="vcn-btn" type="submit">Show my flash and parts</button>
+<p class="vcn-mute" style="margin-top:12px"><a class="vcn-ul" href="/contact-me.html">Don't see your bike? Contact me</a></p>
+</form>
+<script>
+(function(){var B=[["Yamaha","MT-09 / XSR900 / Tracer 9",2021,2027,"/2021---27-mt09--tracer-gt2022-xsr900.html"],["Yamaha","FZ-09 / MT-09 / FJ-09 / XSR900 (Gen 1 and 2)",2014,2021,"/store/c5/14-20_FZ%2FMT%2FFJ09%2F_%2815-21%29XSR900_Products_%28Gen_1_%262%29.html"],["Yamaha","R9",2025,2027,"/yamaha-r9.html"],["Yamaha","MT-07 / R7 (ride-by-wire)",2025,2027,"/2025-yamaha-mt07.html"],["Yamaha","Ténéré 700",2025,2027,"/tenere-700-development.html"],["Yamaha","FZ-07 / MT-07 / XSR700 / R7 / Ténéré",2015,2025,"/store/c9/FZ%2F_MT_07%2F_XSR700_%2FR7%2FTenere_Products.html"],["Yamaha","MT-10",2022,2027,"/2022-2027-mt10.html"],["Yamaha","FZ-10 / MT-10",2016,2021,"/store/c16/Yamaha_FZ%2FMT_10.html"],["Yamaha","FZ1",2006,2015,"/store/c8/FZ1_Products.html"],["Yamaha","R6",2006,2020,"/store/c6/R6_Products.html"],["Yamaha","R1",2004,2019,"/store/c7/R1_Products.html"],["Honda","CB1000F",2026,2027,"/honda-cb1000f.html"],["Honda","CB750 Hornet (non E-clutch)",2025,2026,"/2025-honda-cb750-hornet.html"],["Kawasaki","Ninja ZX-4RR / ZX-4R",2023,2027,"/kawasaki-zx4-rr.html"],["Kawasaki","Ninja H2 SX",2018,2021,"/kawasaki-h2-sx.html"],["Kawasaki","ZH2",2020,2026,"/kawasaki-h2-sx.html"],["Kawasaki","ZX-10R",2016,2020,"/store/c17/2016-2020_ZX10R.html"],["Suzuki","GSX-8S / 8R / 8TT",2023,2027,"/gsx8.html"],["Suzuki","V-Strom 800",2023,2027,"/gsx8.html"],["Ducati","1299",2015,2017,"/store/c20/Ducati_Flashing_Services.html"],["Ducati","Hypermotard 698 Mono",2024,2024,"/store/c37/Ducati_Hypermotard_698.html"]];
+var mk=document.getElementById('vcn-make'),md=document.getElementById('vcn-model'),yr=document.getElementById('vcn-year');
+function fill(s,first,list){s.innerHTML='';var o=document.createElement('option');o.value='';o.textContent=first;s.appendChild(o);list.forEach(function(v){var x=document.createElement('option');x.textContent=v;s.appendChild(x);});}
+var makes=[];B.forEach(function(b){if(makes.indexOf(b[0])<0)makes.push(b[0]);});fill(mk,'Select make',makes);
+function pick(){return B.filter(function(b){return b[0]===mk.value&&b[1]===md.value;})[0];}
+mk.addEventListener('change',function(){fill(md,'Select model',B.filter(function(b){return b[0]===mk.value;}).map(function(b){return b[1];}));fill(yr,'Select year',[]);});
+md.addEventListener('change',function(){var b=pick(),ys=[];if(b)for(var y=b[3];y>=b[2];y--)ys.push(y);fill(yr,'Select year',ys);});
+document.getElementById('vcn-finder').addEventListener('submit',function(e){e.preventDefault();var b=pick();if(b)window.location.href=b[4];});
+})();
+</script>
+
+<div class="vcn-sec vcn-stats">
+<div><b>12,500+</b><span style="color:#C4C7CE">ECUs flashed since 2012</span></div>
+<div><b>1 day</b><span style="color:#C4C7CE">Shipped back the same or next business day</span></div>
+<div><b>Lifetime</b><span style="color:#C4C7CE">Reflashes for the original purchaser and ECU</span></div>
+<div><b>1 tuner</b><span style="color:#C4C7CE">You work directly with David, before and after</span></div>
+</div>
+
+<div class="vcn-sec">
+<h2>How It Works</h2>
+<div class="vcn-grid">
+<div class="vcn-card"><span class="vcn-num">1</span><h3>Order</h3><p>Select the flash for your motorcycle.</p></div>
+<div class="vcn-card"><span class="vcn-num">2</span><h3>Ship</h3><p>Mail me your ECU with the completed information sheet.</p><a class="vcn-ul" href="/flash-information-sheet-to-send-in-with-your-ecu.html">Information sheets</a><a class="vcn-ul" href="/shipping-tips.html">Shipping tips</a></div>
+<div class="vcn-card"><span class="vcn-num">3</span><h3>Flash</h3><p>I flash your ECU to your specs and ship it back.</p><a class="vcn-ul" href="/questions.html">ECU flashing FAQ</a></div>
+<div class="vcn-card"><span class="vcn-num">4</span><h3>Ride</h3><p>Reinstall your ECU and enjoy your motorcycle.</p><a class="vcn-ul" href="/garage.html">ECU removal and install guides</a></div>
+</div>
+</div>
+
+<div class="vcn-sec">
+<h2>Explore the Development</h2>
+<div class="vcn-grid">
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Honda</span><a href="/honda-cb1000f.html"><h3>CB1000F</h3></a><span style="font-size:15px;color:#C4C7CE">2026–2027</span><p class="vcn-mute">Stock results, slip-on mapping, intake testing and Arrow header development.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c40/CB1000F.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/honda-cb1000f.html">Development</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Yamaha</span><a href="/tenere-700-development.html"><h3>Ténéré 700</h3></a><span style="font-size:15px;color:#C4C7CE">2025+</span><p class="vcn-mute">Stock, slip-on and full exhaust configurations, plus intake and rideability work.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c9/FZ%2F_MT_07%2F_XSR700_%2FR7%2FTenere_Products.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/tenere-700-development.html">Development</a><a class="vcn-ul" href="/700-tenere-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Honda</span><a href="/2025-honda-cb750-hornet.html"><h3>CB750 Hornet</h3></a><span style="font-size:15px;color:#C4C7CE">2025–2026, non E-clutch only</span><p class="vcn-mute">Stock baseline, intake testing, and slip-on vs. full exhaust comparisons.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c39/Honda_CB750_Hornet.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/2025-honda-cb750-hornet.html">Development</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Yamaha</span><a href="/yamaha-r9.html"><h3>R9</h3></a><span style="font-size:15px;color:#C4C7CE">2025–2027</span><p class="vcn-mute">ECU development, stock mapping, throttle refinement, exhausts, intake and camshaft testing.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c38/Yamaha_R9.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/yamaha-r9.html">Development</a><a class="vcn-ul" href="/r9-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Yamaha</span><a href="/2025-yamaha-mt07.html"><h3>MT-07 / R7</h3></a><span style="font-size:15px;color:#C4C7CE">MT-07 2025+, R7 2026+</span><p class="vcn-mute">Ride-by-wire mapping and extensive exhaust and intake testing. The same flash covers the 2026+ R7.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c9/FZ%2F_MT_07%2F_XSR700_%2FR7%2FTenere_Products.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/2025-yamaha-mt07.html">Development</a><a class="vcn-ul" href="/2025-mt-07-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Yamaha</span><a href="/2021---27-mt09--tracer-gt2022-xsr900.html"><h3>MT-09 / XSR900 / Tracer 9</h3></a><span style="font-size:15px;color:#C4C7CE">2021–2027 CP3 platform</span><p class="vcn-mute">Generation-specific ECU development, throttle mapping and aftermarket testing.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c29/2021-26_Yamaha_MT_09%28SP%29_%2FTracer_GT%2F_XSR_900.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/2021---27-mt09--tracer-gt2022-xsr900.html">Development</a><a class="vcn-ul" href="/2021-mt09-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Yamaha</span><a href="/2022-2027-mt10.html"><h3>MT-10</h3></a><span style="font-size:15px;color:#C4C7CE">2022–2027</span><p class="vcn-mute">Power delivery, throttle modes, intake and exhaust comparisons, and fuel mileage tracking.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c16/Yamaha_FZ%2FMT_10.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/2022-2027-mt10.html">Development</a><a class="vcn-ul" href="/mt10-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Suzuki</span><a href="/gsx8.html"><h3>GSX-8S / 8R / 8TT / V-Strom 800</h3></a><span style="font-size:15px;color:#C4C7CE">800cc twin</span><p class="vcn-mute">Dyno and street tuned for strong power from idle to redline.</p><div class="vcn-foot"><span class="vcn-price">$385</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c35/Suzuki_GSX8_S%2FR%2FTT__V-Strom_800.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/gsx8.html">Development</a><a class="vcn-ul" href="/gsx8-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Kawasaki</span><a href="/kawasaki-zx4-rr.html"><h3>Ninja ZX-4RR / ZX-4R</h3></a><span style="font-size:15px;color:#C4C7CE">399cc inline-four</span><p class="vcn-mute">Baseline and flash results, data logging, track prep, and intake and exhaust testing.</p><div class="vcn-foot"><span class="vcn-price">$385–$575</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c34/KawasakiZX4RR">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/kawasaki-zx4-rr.html">Development</a><a class="vcn-ul" href="/zx4rr-garage.html">Garage</a></div></div>
+<div class="vcn-card"><span class="vcn-kick" style="color:#A0A4AC">Kawasaki</span><a href="/kawasaki-h2-sx.html"><h3>Ninja H2 SX / ZH2</h3></a><span style="font-size:15px;color:#C4C7CE">H2 SX 2018–2021, ZH2 2020–2026</span><p class="vcn-mute">Supercharged platform development, before and after dyno results, and filter testing.</p><div class="vcn-foot"><span class="vcn-price">See listing</span><a class="vcn-btn" style="padding:10px 14px;font-size:12px" href="/store/c21/Kawasaki_H2_SX%2F_ZH2.html">Flash and parts</a></div><div class="vcn-links"><a class="vcn-ul" href="/kawasaki-h2-sx.html">Development</a><a class="vcn-ul" href="/h2sx-garage.html">Garage</a></div></div>
+</div>
+<p style="margin-top:22px">Don't see your motorcycle? Not every supported model has its own page. <a class="vcn-ul" href="/contact-me.html">Ask David</a></p>
+</div>
+
+<div class="vcn-sec">
+<h2>The Vcyclenut Difference</h2>
+<!-- Add the three photos (Daytona 2001, MT-09, The Ridge) here if wanted -->
+<div class="vcn-grid">
+<div class="vcn-card"><h3>Real-World Development</h3><p>I ride each motorcycle before tuning, letting its character guide my mapping. Extensive dyno testing and real-world data collection refine the result.</p></div>
+<div class="vcn-card"><h3>Personal Service</h3><p>Work directly with me for mapping tailored to your bike, with support before and after your flash.</p></div>
+<div class="vcn-card"><h3>Fast Turnaround</h3><p>Typically shipped back the same or next business day after I receive your ECU.</p></div>
+<div class="vcn-card"><h3>Lifetime Reflashes</h3><p>Included for the original purchaser and ECU. Just pay return shipping.</p></div>
+</div>
+<p style="margin-top:22px">Family-owned, husband-and-wife business. Every flash personally developed and performed by David. <a class="vcn-ul" href="/me.html">About me</a> · <a class="vcn-ul" href="/customer-reviews.html">Customer reviews</a></p>
+</div>
+
+<div class="vcn-sec">
+<h2>Custom flashing and tuning on site at my shop</h2>
+<p style="margin-top:14px;max-width:720px">Dyno Jet 250i with the latest Woolich software, all tuned through the flash. Pricing varies by model and year.</p>
+<p style="margin-top:18px"><a class="vcn-btn" href="/in-house-tuning.html">In house tuning</a></p>
+</div>
+
+<div class="vcn-sec">
+<h2>More Than ECU Flashing</h2>
+<p style="margin-top:14px;max-width:720px">Many of the exhausts, intakes and performance parts we sell are the very same products I personally test and develop mapping for.</p>
+<div class="vcn-chips">
+<a href="/store/c12/Akrapovic_exhausts.html">Akrapovic exhausts</a><a href="/store/c25/Arrow_Exhausts.html">Arrow Exhausts</a><a href="/store/c27/Termignoni_Exhausts_and_UPmap.html">Termignoni Exhausts and UPmap</a><a href="/store/c14/Graves_Motorsports.html">Graves Motorsports</a><a href="/store/c26/Sprint_Air_Filters.html">Sprint Air Filters</a><a href="/store/c13/Woodcraft_Technologies.html">Woodcraft Technologies</a><a href="/store/c24/Annitori_Products.html">Annitori Products</a><a href="/store/c22/Core_Moto.html">Core Moto</a><a href="/store/c28/Brake_Components.html">Brake Components</a><a href="/store/c10/Vcyclenut_Swag.html">Vcyclenut Swag</a>
+</div>
+<p style="margin-top:22px"><a class="vcn-btn" href="/specials.html">Special deals on parts</a> &nbsp; <a class="vcn-ul" href="/contact-me.html">Ask David about a performance part</a></p>
+</div>
+</div></div></body></html>
