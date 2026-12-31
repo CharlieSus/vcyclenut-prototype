@@ -1,0 +1,25 @@
+// Photos and dyno charts load from vcyclenut.com. Remove this file to show placeholders instead.
+window.VCN_IMG = {
+  "logo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/vcyclenut-logo-1.jpg",
+  "hero": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/img-0327_orig.jpg",
+  "david": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/img-8065_orig.jpeg",
+  "about-log": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/published/data-log.jpeg?1796569426",
+  "about-ridge": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/published/the-ridge.jpg?1796569806",
+  "dev-cb1000f-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p326_i22_w2856.jpeg?width=1280",
+  "dev-cb1000f-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/stock-with-my-flash-hp-gains-emphasized_orig.jpeg",
+  "dev-tenere700-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p322_i20_w714.jpeg",
+  "dev-hornet750-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p305_i16_w640.jpeg",
+  "dev-r9-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p301_i1_w780.jpeg",
+  "dev-mt07-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p297_i1_w480.jpeg",
+  "dev-mt07-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/stock-dyno_orig.jpg",
+  "dev-mt09-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/img-0327_orig.jpg",
+  "dev-mt09-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/5th-gear-compare-no-speed-limiter_orig.jpeg",
+  "dev-mt10-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/img-3726_orig.jpg",
+  "dev-mt10-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/2023-stock-bike-vs-stock-bike-with-my-flash_orig.jpeg",
+  "dev-gsx8-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p264_i2_w778.jpeg?width=640",
+  "dev-gsx8-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/all-stock-vs-flash-and-ab-mod_orig.jpeg",
+  "dev-zx4rr-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_p241_i2_w640.jpeg",
+  "dev-zx4rr-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/stock-bike-flash_orig.jpeg",
+  "dev-h2sx-photo": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/s575699203315984840_c21_i1_w500.jpeg",
+  "dev-h2sx-chart": "https://www.vcyclenut.com/uploads/3/7/3/8/37382789/h2-sexy-stock-fs-stock-with-flash_orig.jpg"
+};

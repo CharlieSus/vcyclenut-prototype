@@ -22,6 +22,7 @@ h3,.disp,nav,.btn,label,.kick,.pn,.chips,.crumb{font-family:Inter,system-ui,sans
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .ul{text-decoration:underline;text-underline-offset:4px}
 .soft{color:var(--soft)}.mute{color:var(--mute);font-size:15px}.kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#2E3138}
 .ph{background:#2E3138;color:var(--mute);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font:500 13px Inter,sans-serif;padding:12px;aspect-ratio:4/3}
 input,select,textarea{font:500 15px Inter,sans-serif;background:#2E3138;color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:12px;width:100%;min-height:48px}
 label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
@@ -44,7 +45,7 @@ nav a{padding:10px 12px;border-radius:6px}nav a.on{background:var(--acc);color:#
 </style>
 <div class="proto">Design prototype. Copy is condensed from vcyclenut.com, photos and videos are placeholders, and checkout is not connected.</div>
 <header><div class="wrap">
-<a class="logo" href="#home"><i>Logo</i>Flashed by Vcyclenut</a>
+<a class="logo" href="#home"><i data-img="logo" data-alt="Flashed by Vcyclenut logo" data-style="width:auto;height:56px;aspect-ratio:auto;object-fit:contain;background:none">Logo</i>Flashed by Vcyclenut</a>
 <nav aria-label="Main">
 <a href="#flashes">ECU Flashes</a><a href="#parts">Parts</a><a href="#specials">Specials</a><a href="#development">Development and Testing</a><a href="#help">Garage and Help</a><a href="#about">About</a><a href="#contact">Contact</a>
 <a class="btn sm ghost" href="#cart">Cart (<span id="cartn">0</span>)</a>
@@ -84,7 +85,7 @@ nav a{padding:10px 12px;border-radius:6px}nav a.on{background:var(--acc);color:#
 <p class="mute" id="f-msg" role="status"></p>
 </form>
 </div>
-<div class="ph" style="aspect-ratio:4/5">Hero photo: development bike</div>
+<div class="ph" style="aspect-ratio:4/5" data-img="hero" data-alt="Yamaha MT-09 development motorcycle" data-style="flex:1 1 420px;min-width:0;width:auto;max-width:100%;aspect-ratio:4/3">Hero photo: development bike</div>
 </div>
 
 <div class="stats"><div class="wrap">
@@ -115,7 +116,7 @@ nav a{padding:10px 12px;border-radius:6px}nav a.on{background:var(--acc);color:#
 
 <section class="pad"><div class="wrap split">
 <div style="flex:1 1 340px">
-<div class="ph">Photo: David, #442, Daytona 2001</div>
+<div class="ph" data-img="david" data-alt="David racing motorcycle number 442 at Daytona in 2001">Photo: David, #442, Daytona 2001</div>
 <p class="soft" style="margin-top:16px;font-size:15px">Family owned, husband and wife. I'm David, and I personally perform every flash. Racing since 2000, flashing since 2012, full time since 2019.</p>
 <a class="ul" href="#about" style="display:inline-block;margin-top:10px">Read my story</a>
 </div>
@@ -219,6 +220,7 @@ footer b{color:var(--acc);display:block;margin-bottom:10px;font:700 13px Vollkor
 <div><b>Site</b><a href="#flashes">ECU Flashes</a><a href="#parts">Parts</a><a href="#specials">Specials</a><a href="#development">Development and Testing</a><a href="#help">Garage and Help</a><a href="#welcome">Welcome and the process</a><a href="#about">About me</a><a href="#reviews">Customer reviews</a><a href="#ethereum">Pay with Ethereum</a></div>
 </div></footer>
 
+<script src="images.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

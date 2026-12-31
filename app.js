@@ -1,12 +1,15 @@
 // Router, page templates, bike finder and cart for the prototype.
 (function () {
-  var D = window.VCN, state = { cart: {}, form: {} };
+  var D = window.VCN, state = { cart: {}, form: {} }, IMG = window.VCN_IMG || {}, HAS = !!window.VCN_IMG;
+  function pic(key, alt, style) { return IMG[key] ? '<img class="pic" src="' + IMG[key] + '" alt="' + esc(alt) + '" loading="lazy" style="' + (style || '') + '">' : ''; }
+  function flashKey(id) { var k = Object.keys(D.PLATFORMS).filter(function (r) { return D.PLATFORMS[r].flash === id; })[0]; return k ? k + '-photo' : ''; }
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function price(p) { return '<div class="pr"><b>' + esc(p[1]) + '</b>' + (p[2] ? '<s>' + esc(p[2]) + '</s>' : '') + '</div>'; }
   function card(id) {
     var p = D.P[id]; if (!p) return '';
-    return '<article class="card pc"><a class="ph" href="#p-' + id + '" aria-label="' + esc(p[0]) + '">Product photo</a><a class="pn" href="#p-' + id + '">' + esc(p[0]) + '</a>' + price(p) + '<button class="btn sm" type="button" data-add="' + id + '">Add to cart</button></article>';
+    var im = pic(flashKey(id), p[0]);
+    return '<article class="card pc">' + (im ? '<a href="#p-' + id + '">' + im + '</a>' : '<a class="ph" href="#p-' + id + '" aria-label="' + esc(p[0]) + '">Product photo</a>') + '<a class="pn" href="#p-' + id + '">' + esc(p[0]) + '</a>' + price(p) + '<button class="btn sm" type="button" data-add="' + id + '">Add to cart</button></article>';
   }
   function grid(ids) { return '<div class="grid">' + ids.map(card).join('') + '</div>'; }
   function chips(routes) { return '<div class="chips">' + routes.map(function (r) { return '<a href="#' + r + '">' + esc(title(r)) + '</a>'; }).join('') + '</div>'; }
@@ -36,7 +39,7 @@
       else if (b[0] === 'p') out += '<p>' + esc(b[1]) + '</p>';
       else if (b[0] === 'ul' || b[0] === 'ol') out += '<' + b[0] + '>' + b[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + b[0] + '>';
       else if (b[0] === 'links') out += '<div class="chips">' + b[1].map(function (l) { return '<a href="#' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('') + '</div>';
-      else if (b[0] === 'photo') out += '<div class="ph" style="aspect-ratio:16/7">' + esc(b[1]) + '</div>';
+      else if (b[0] === 'photo') out += pic(b[2], b[1], 'aspect-ratio:auto;max-height:520px;object-fit:contain') || '<div class="ph" style="aspect-ratio:16/7">' + esc(b[1]) + '</div>';
       else if (b[0] === 'note') out += '<div class="note">' + esc(b[1]) + '</div>';
       else if (b[0] === 'flash') out += flashBox(b[1]);
       else if (b[0] === 'products') out += grid(b[1]);
@@ -46,7 +49,7 @@
   }
   function platCard(r) {
     var p = D.PLATFORMS[r], f = D.P[p.flash];
-    return '<article class="card" style="display:flex;flex-direction:column;gap:10px"><span class="kick" style="color:var(--mute)">' + p.make + '</span><a href="#' + r + '"><h3>' + esc(p.model) + '</h3></a><span class="soft" style="font-size:14px">' + esc(p.years) + '</span><p class="mute">' + esc(p.blurb) + '</p><div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px"><b class="disp" style="font-size:21px">' + esc(f[1]) + '</b><a class="btn sm" href="#p-' + p.flash + '">ECU flash</a></div><div style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px"><a class="ul" style="padding:8px 0" href="#' + r + '">Development</a><a class="ul" style="padding:8px 0" href="#' + p.cat + '">Parts</a>' + (p.garage ? '<a class="ul" style="padding:8px 0" href="#' + p.garage + '">Garage</a>' : '') + '</div></article>';
+    return '<article class="card" style="display:flex;flex-direction:column;gap:10px">' + (pic(r + '-photo', p.make + ' ' + p.model, 'aspect-ratio:16/10') ? '<a href="#' + r + '">' + pic(r + '-photo', p.make + ' ' + p.model, 'aspect-ratio:16/10') + '</a>' : '') + '<span class="kick" style="color:var(--mute)">' + p.make + '</span><a href="#' + r + '"><h3>' + esc(p.model) + '</h3></a><span class="soft" style="font-size:14px">' + esc(p.years) + '</span><p class="mute">' + esc(p.blurb) + '</p><div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px"><b class="disp" style="font-size:21px">' + esc(f[1]) + '</b><a class="btn sm" href="#p-' + p.flash + '">ECU flash</a></div><div style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px"><a class="ul" style="padding:8px 0" href="#' + r + '">Development</a><a class="ul" style="padding:8px 0" href="#' + p.cat + '">Parts</a>' + (p.garage ? '<a class="ul" style="padding:8px 0" href="#' + p.garage + '">Garage</a>' : '') + '</div></article>';
   }
   var platKeys = Object.keys(D.PLATFORMS);
   function rows(ids) { return '<div class="rows">' + ids.map(function (id) { var p = D.P[id]; return '<a href="#p-' + id + '"><span>' + esc(p[0]) + '</span><b class="soft">' + esc(p[1]) + '</b></a>'; }).join('') + '</div>'; }
@@ -77,7 +80,7 @@
   function product(id) {
     var p = D.P[id]; if (!p) return notFound();
     var cats = catsOf(id), isFlash = id.indexOf('f-') === 0, dev = platKeys.filter(function (k) { return D.PLATFORMS[k].flash === id; })[0];
-    var h = '<div class="wrap" style="padding-top:48px"><a class="crumb ul" href="#' + (cats[0] || (isFlash ? 'flashes' : 'parts')) + '">Back to ' + esc(title(cats[0] || (isFlash ? 'flashes' : 'parts'))) + '</a><div class="split" style="margin-top:6px"><div class="ph" style="flex:1 1 380px">Product photos</div><div style="flex:1 1 380px;display:flex;flex-direction:column;gap:16px"><p class="kick">' + (isFlash ? 'ECU flash' : 'Part') + '</p><h1 style="font-size:clamp(26px,3.2vw,38px)">' + esc(p[0]) + '</h1>' + price(p) + (p[1].indexOf('–') > -1 || p[1] === 'See options' ? '<label>Options<select id="opt-' + id + '"><option>Choose an option</option><option>Options and option pricing load from the live listing</option></select></label>' : '') + '<button class="btn" type="button" data-add="' + id + '">Add to cart</button>';
+    var h = '<div class="wrap" style="padding-top:48px"><a class="crumb ul" href="#' + (cats[0] || (isFlash ? 'flashes' : 'parts')) + '">Back to ' + esc(title(cats[0] || (isFlash ? 'flashes' : 'parts'))) + '</a><div class="split" style="margin-top:6px">' + (pic(flashKey(id), p[0], 'flex:1 1 380px;min-width:0;width:auto;max-width:100%') || '<div class="ph" style="flex:1 1 380px">Product photos</div>') + '<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:16px"><p class="kick">' + (isFlash ? 'ECU flash' : 'Part') + '</p><h1 style="font-size:clamp(26px,3.2vw,38px)">' + esc(p[0]) + '</h1>' + price(p) + (p[1].indexOf('–') > -1 || p[1] === 'See options' ? '<label>Options<select id="opt-' + id + '"><option>Choose an option</option><option>Options and option pricing load from the live listing</option></select></label>' : '') + '<button class="btn" type="button" data-add="' + id + '">Add to cart</button>';
     if (isFlash) h += '<ul class="soft" style="padding-left:20px;font-size:15px;display:flex;flex-direction:column;gap:6px">' + D.ORDER.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul><div class="chips"><a href="#info-sheets">Information sheet</a><a href="#shipping">Shipping tips</a><a href="#garage">ECU removal</a>' + (dev ? '<a href="#' + dev + '">Development and testing</a>' : '') + '</div>';
     h += '<p class="mute">The full description, options and photos carry over from the current listing. ' + esc(D.COMP) + ' <a class="ul" href="#california">California notice</a></p></div></div>';
     if (cats.length) h += '<h3 style="margin-top:56px">Found in</h3><div style="margin-top:16px">' + chips(cats) + '</div>';
@@ -98,8 +101,8 @@
   }
   function platform(r) {
     var p = D.PLATFORMS[r], f = D.P[p.flash];
-    var h = '<div class="wrap" style="padding-top:48px"><a class="crumb ul" href="#development">Back to Development and Testing</a><div class="split" style="align-items:center"><div style="flex:1 1 420px"><p class="kick">' + p.make + ' · ' + esc(p.years) + '</p><h1 style="margin-top:14px;font-size:clamp(34px,5vw,56px)">' + esc(p.model) + '</h1><p class="soft" style="margin-top:18px;font-size:18px">' + esc(p.blurb) + '</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center"><b class="disp" style="font-size:28px;margin-right:8px">' + esc(f[1]) + '</b><button class="btn" type="button" data-add="' + p.flash + '">Add ECU flash to cart</button><a class="btn ghost" href="#' + p.cat + '">Shop parts</a></div></div><div class="ph" style="flex:1 1 380px">Photo: ' + esc(p.make + ' ' + p.model) + '</div></div>';
-    h += '<div class="prose" style="margin-top:48px">' + p.sections.map(function (s) { return '<h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p>'; }).join('') + '<div class="ph" style="aspect-ratio:16/7">Dyno chart</div></div>';
+    var h = '<div class="wrap" style="padding-top:48px"><a class="crumb ul" href="#development">Back to Development and Testing</a><div class="split" style="align-items:center"><div style="flex:1 1 420px"><p class="kick">' + p.make + ' · ' + esc(p.years) + '</p><h1 style="margin-top:14px;font-size:clamp(34px,5vw,56px)">' + esc(p.model) + '</h1><p class="soft" style="margin-top:18px;font-size:18px">' + esc(p.blurb) + '</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center"><b class="disp" style="font-size:28px;margin-right:8px">' + esc(f[1]) + '</b><button class="btn" type="button" data-add="' + p.flash + '">Add ECU flash to cart</button><a class="btn ghost" href="#' + p.cat + '">Shop parts</a></div></div>' + (pic(r + '-photo', p.make + ' ' + p.model, 'flex:1 1 380px;min-width:0;width:auto;max-width:100%') || '<div class="ph" style="flex:1 1 380px">Photo: ' + esc(p.make + ' ' + p.model) + '</div>') + '</div>';
+    h += '<div class="prose" style="margin-top:48px">' + p.sections.map(function (s) { return '<h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p>'; }).join('') + '' + (pic(r + '-chart', p.make + ' ' + p.model + ' dyno chart', 'aspect-ratio:auto;object-fit:contain;background:#fff') || (HAS ? '' : '<div class="ph" style="aspect-ratio:16/7">Dyno chart</div>')) + '</div>';
     h += '<h3 style="margin-top:56px">Performance Testing and Development</h3><div class="chips" style="margin-top:16px">' + p.tested.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
     if (p.tests) h += '<div class="chips" style="margin-top:14px">' + p.tests.map(function (t) { return '<a class="ul" href="#' + t[1] + '">' + esc(t[0]) + '</a>'; }).join('') + '</div>';
     if (p.videos.length) h += '<div class="grid" style="margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">' + p.videos.map(function (v) { return video(v); }).join('') + '</div>';
@@ -150,6 +153,8 @@
   md.addEventListener('change', function () { var f = pick(), ys = []; if (f) for (var y = f[3]; y >= f[2]; y--) ys.push(y); opts(yr, 'Select year', ys); });
   $('#finder').addEventListener('submit', function (e) { e.preventDefault(); var f = pick(); if (f) location.hash = f[4]; else $('#f-msg').textContent = 'Choose a make and model first.'; });
 
+  Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) { var k = el.getAttribute('data-img'); if (!IMG[k]) return; var i = document.createElement('img'); i.className = 'pic'; i.src = IMG[k]; i.alt = el.getAttribute('data-alt') || ''; i.style.cssText = el.getAttribute('data-style') || ''; el.parentNode.replaceChild(i, el); });
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.className === 'pic') { var d = document.createElement('div'); d.className = 'ph'; d.style.cssText = t.style.cssText; d.textContent = t.alt || 'Photo'; t.parentNode.replaceChild(d, t); } }, true);
   $('#home-platforms').innerHTML = platKeys.map(platCard).join('');
   $('#home-cats').innerHTML = D.BRANDS.map(function (r) { return '<a href="#' + r + '" style="border:1px solid var(--line2);border-radius:8px;padding:18px 20px;font:600 14px Inter,sans-serif">' + esc(D.CATS[r].t) + '</a>'; }).join('');
   $('#home-specials').innerHTML = D.SPECIALS.slice(0, 4).map(card).join('');
